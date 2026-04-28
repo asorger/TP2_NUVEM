@@ -1,12 +1,22 @@
--- db_acesso/setup_acesso.sql
+-- Garante que usamos o charset correto para suportar caracteres especiais se necessário
+SET NAMES utf8mb4;
+
+-- Criar a base de dados se ela não for criada automaticamente pelo Docker
+CREATE DATABASE IF NOT EXISTS db_acesso;
+USE db_acesso;
+
+-- Criar a tabela de utilizadores
 CREATE TABLE IF NOT EXISTS utilizadores (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) UNIQUE NOT NULL,
-    password_hash VARCHAR(255) NOT NULL, -- Guardaremos as passwords de forma segura
-    role VARCHAR(20) DEFAULT 'admin'
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Vamos inserir um utilizador inicial para poderes testar o login mais tarde
--- Username: admin | Password: admin123 (aqui está o hash para o Flask reconhecer)
-INSERT INTO utilizadores (username, password_hash) 
-VALUES ('admin', 'scrypt:32768:8:1$uYvT5W9m1XzQv6b8$d48e8e7c1... (exemplo)');
+-- Inserir o utilizador admin com o hash fornecido
+-- Usamos INSERT IGNORE para que, se reiniciares o contentor, ele não dê erro por o admin já existir
+INSERT IGNORE INTO utilizadores (username, password_hash) 
+VALUES (
+    'admin', 
+    'scrypt:32768:8:1$iNVzySqpzw7E5tKl$8d278422f9adb4f3c77a93c0b46a56913f23757a75111aaf33487ad5e96d66e8e7f0b30801e4e21be21cec621b982b3c2f9eb1e00680fc33a7d869086079bd2b'
+);

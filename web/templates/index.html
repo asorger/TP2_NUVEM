@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Ementa Semanal - AAUALG</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container" style="max-width: 900px; margin: 60px auto; padding: 50px;">
+        
+        <header class="public-header">
+            <h1>EMENTA SEMANAL</h1>
+            <h3>BARES AAUALG</h3>
+        </header>
+
+        <table class="menu-table">
+            <thead>
+                <tr>
+                    <th style="width: 30%;">DATA</th>
+                    <th>PRATO PRINCIPAL</th>
+                    <th style="width: 25%;">ALÉRGENOS</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in ementa %}
+                <tr>
+                    <td><strong>{{ item.data_formatada }}</strong></td>
+                    <td>{{ item.nome }}</td>
+                    <td style="font-style: italic; color: #777; font-size: 0.9em;">
+                        {{ item.alergenos if item.alergenos else '---' }}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3" style="text-align: center; padding: 40px; color: #999;">
+                        A ementa para os próximos dias ainda não foi publicada.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <footer class="public-footer">
+            <p style="font-size: 13px; color: #999; font-style: italic; margin-bottom: 25px;">
+                Nota: Temos sempre bitoques e quiche disponíveis diariamente.
+            </p>
+            <a href="{{ url_for('login') }}" class="login-link">Acesso Administrativo</a>
+        </footer>
+    </div>
+</body>
+</html>

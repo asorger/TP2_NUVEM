@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel Admin - AAUALG</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container" style="width: 95%; max-width: 1200px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h1>Painel Administrativo</h1>
+            <div>
+                <span>Olá, <strong>{{ user }}</strong></span>
+                <button onclick="openModal('modalPassword')" class="btn-action" style="background:#6c757d; margin-left:15px;">Alterar Password</button>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}{% for cat, msg in messages %}
+                <div class="{{ 'success-msg' if cat=='success' else 'error-msg' }}">{{ msg }}</div>
+            {% endfor %}{% endif %}
+        {% endwith %}
+
+        <div class="action-bar">
+            <button onclick="openModal('modalPrato')" class="btn-action">+ Criar Prato</button>
+            <button onclick="openModal('modalAlergeno')" class="btn-action">+ Criar Alérgeno</button>
+            <button onclick="openModal('modalUser')" class="btn-action" style="background:var(--aaualg-green);">+ Criar Novo Admin</button>
+            <a href="/" class="btn-action" style="background:#6c757d;">Ver Site Público</a>
+            <a href="/logout" class="btn-action" style="background:var(--aaualg-red); margin-left:auto;">Sair</a>
+        </div>
+
+        <div style="display: flex; gap: 20px;">
+            <div style="flex: 2;">
+                <div class="card">
+                    <h3>Agendar Ementa</h3>
+                    <form action="/admin/add_ementa" method="POST" style="display:flex; gap:10px; align-items:center;">
+                        <input type="date" name="data" required style="width:auto;">
+                        <select name="prato_id" required>
+                            <option value="">Escolha o prato...</option>
+                            {% for p in todos_pratos %}<option value="{{ p.id }}">{{ p.nome }}</option>{% endfor %}
+                        </select>
+                        <button type="submit" class="btn-action">Agendar</button>
+                    </form>
+                    <table>
+                        <tr><th>Data</th><th>Prato</th><th>Ação</th></tr>
+                        {% for item in ementa %}
+                        <tr>
+                            <td>{{ item.data_formatada }}</td>
+                            <td>{{ item.nome }}</td>
+                            <td><a href="/admin/del_ementa/{{ item.id }}" style="color:var(--aaualg-red); text-decoration:none;">&times; Remover</a></td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+            </div>
+
+            <div style="flex: 1;">
+                <div class="card">
+                    <h3>Pratos Registados</h3>
+                    {% for p in todos_pratos %}
+                    <div style="padding:10px 0; border-bottom:1px solid #eee;">
+                        <div style="display:flex; justify-content:space-between;">
+                            <strong>{{ p.nome }}</strong>
+                            <div>
+                                <button onclick="prepEdit('{{p.id}}', '{{p.nome}}')" class="btn-action" style="padding:2px 8px; font-size:10px; background:var(--aaualg-orange);">Editar</button>
+                                <a href="/delete_prato/{{ p.id }}" style="color:var(--aaualg-red); font-size:16px; margin-left:10px; text-decoration:none;">&times;</a>
+                            </div>
+                        </div>
+                        <div style="font-size:11px; color:#777;">{{ p.alergenos if p.alergenos else 'Sem alérgenos' }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalPrato" class="modal"><div class="modal-content">
+        <span class="close" onclick="closeModal('modalPrato')">&times;</span>
+        <h2>Novo Prato</h2>
+        <form action="/add_prato_completo" method="POST">
+            <input type="text" name="nome" placeholder="Nome do Prato" required>
+            <label>Alérgenos (CTRL para vários):</label>
+            <select name="alergenos_ids" multiple>
+                {% for a in alergenos %}<option value="{{ a.id }}">{{ a.nome }}</option>{% endfor %}
+            </select>
+            <button type="submit" class="btn-action" style="width:100%">Guardar Prato</button>
+        </form>
+    </div></div>
+
+    <div id="modalEditPrato" class="modal"><div class="modal-content">
+        <span class="close" onclick="closeModal('modalEditPrato')">&times;</span>
+        <h2>Editar Prato</h2>
+        <form action="/edit_prato" method="POST">
+            <input type="hidden" name="prato_id" id="edit_p_id">
+            <input type="text" name="nome" id="edit_p_nome" required>
+            <label>Atualizar Alérgenos:</label>
+            <select name="alergenos_ids" multiple>
+                {% for a in alergenos %}<option value="{{ a.id }}">{{ a.nome }}</option>{% endfor %}
+            </select>
+            <button type="submit" class="btn-action" style="width:100%; background:var(--aaualg-orange);">Salvar Alterações</button>
+        </form>
+    </div></div>
+
+    <div id="modalPassword" class="modal"><div class="modal-content">
+        <span class="close" onclick="closeModal('modalPassword')">&times;</span>
+        <h2>Alterar Password</h2>
+        <form action="/admin/change_password" method="POST">
+            <input type="password" name="new_password" placeholder="Nova Password" required>
+            <button type="submit" class="btn-action" style="width:100%; background:#6c757d;">Atualizar</button>
+        </form>
+    </div></div>
+
+    <div id="modalAlergeno" class="modal"><div class="modal-content">
+        <span class="close" onclick="closeModal('modalAlergeno')">&times;</span>
+        <h2>Novo Alérgeno</h2>
+        <form action="/add_alergeno" method="POST"><input type="text" name="nome_alergeno" placeholder="Ex: Soja" required><button type="submit" class="btn-action" style="width:100%">Criar</button></form>
+    </div></div>
+
+    <div id="modalUser" class="modal"><div class="modal-content">
+        <span class="close" onclick="closeModal('modalUser')">&times;</span>
+        <h2>Novo Admin</h2>
+        <form action="/admin/create_user" method="POST"><input type="text" name="new_username" required><button type="submit" class="btn-action" style="width:100%; background:var(--aaualg-green)">Criar</button></form>
+    </div></div>
+
+    <script>
+        function openModal(id) { document.getElementById(id).style.display = "block"; }
+        function closeModal(id) { document.getElementById(id).style.display = "none"; }
+        function prepEdit(id, nome) {
+            document.getElementById('edit_p_id').value = id;
+            document.getElementById('edit_p_nome').value = nome;
+            openModal('modalEditPrato');
+        }
+        window.onclick = function(e) { if(e.target.className === 'modal') e.target.style.display = "none"; }
+    </script>
+</body>
+</html>

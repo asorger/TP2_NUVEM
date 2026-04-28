@@ -7,10 +7,13 @@ services:
       - "5000:5000"
     volumes:
       - ./web:/app
+    env_file:
+      - .env
     environment:
       - FLASK_ENV=development
       - MYSQL_HOST_EMENTAS=db_ementas
       - MYSQL_HOST_ACESSO=db_acesso
+      - FLASK_DEBUG=1
     depends_on:
       - db_ementas
       - db_acesso
@@ -43,7 +46,7 @@ services:
     ports:
       - "3308:3306"
     volumes:
-      - ./db_acesso/setup_acesso.sql:/docker-entrypoint-initdb.d/setup.sql
+      - ./db_acesso/setup.sql:/docker-entrypoint-initdb.d/setup.sql
 
   # Ferramenta Auxiliar: phpMyAdmin (Mencionado no enunciado)
   phpmyadmin:

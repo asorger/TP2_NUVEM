@@ -1,0 +1,258 @@
+/* Variáveis de Cores AAUALG */
+:root {
+    --aaualg-blue: #005c84;
+    --aaualg-light: #eef6f9;
+    --aaualg-green: #28a745;
+    --aaualg-red: #d9534f;
+    --aaualg-orange: #f0ad4e;
+    --text-dark: #333;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: var(--text-dark);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    margin: 0 auto;
+    background: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+h1, h2, h3 {
+    color: var(--aaualg-blue);
+}
+
+/* Barra de Ações */
+.action-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+/* Botões */
+.btn-action {
+    background: var(--aaualg-blue);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.2s;
+}
+
+.btn-action:hover {
+    opacity: 0.9;
+}
+
+/* Tabelas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th {
+    background-color: var(--aaualg-blue);
+    color: white;
+    text-align: left;
+    padding: 12px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Modals */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+    background: white;
+    margin: 8% auto;
+    padding: 30px;
+    border-radius: 12px;
+    width: 450px;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+}
+
+/* Formulários */
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+select[multiple] {
+    height: 120px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    margin-bottom: 20px;
+}
+
+.error-msg {
+    padding: 15px;
+    background: #f8d7da;
+    color: #721c24;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.success-msg {
+    padding: 15px;
+    background: #d4edda;
+    color: #155724;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+/* Estilos específicos para a página de Login */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh; /* Garante que fica no centro vertical */
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px; /* Largura fixa para o login não esticar */
+    padding: 40px;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.login-card h2 {
+    margin-bottom: 10px;
+}
+
+.login-card p {
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.login-card .btn-action {
+    width: 100%; /* Botão de login ocupa a largura toda */
+    padding: 12px;
+    margin-top: 10px;
+}
+
+.back-link {
+    display: block;
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--aaualg-blue);
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.public-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--aaualg-light);
+}
+
+.public-header h1 {
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+/* (Mantém o CSS que já tinhas e confirma estas classes) */
+
+.public-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--aaualg-light);
+}
+
+.public-header h1 {
+    color: var(--aaualg-blue);
+    font-size: 36px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.public-header h3 {
+    color: #666;
+    font-weight: 300;
+    margin-top: 5px;
+    letter-spacing: 1px;
+}
+
+.public-footer {
+    margin-top: 50px;
+    text-align: center;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.login-link {
+    color: var(--aaualg-blue);
+    text-decoration: none;
+    font-size: 14px;
+    opacity: 0.6;
+}
+
+.login-link:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+/* Ajuste na tabela para parecer mais leve */
+table {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+td strong {
+    color: var(--text-dark);
+}

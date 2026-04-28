@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Back-Office AAUALG</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="login-card">
+            <header>
+                <h1 style="font-size: 24px; margin-bottom: 5px;">AAUALG</h1>
+                <h2>Acesso Restrito</h2>
+                <p>Sistema de Gestão de Ementas</p>
+            </header>
+
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                {% for message in messages %}
+                  <div class="error-msg" style="font-size: 14px; padding: 10px; margin-bottom: 15px;">
+                    {{ message }}
+                  </div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <form action="/login" method="POST">
+                <div style="text-align: left;">
+                    <label style="font-size: 14px; font-weight: bold; color: #555;">Utilizador</label>
+                    <input type="text" name="username" placeholder="Digite o seu username" required autofocus>
+                </div>
+                
+                <div style="text-align: left; margin-top: 15px;">
+                    <label style="font-size: 14px; font-weight: bold; color: #555;">Palavra-passe</label>
+                    <input type="password" name="password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-action">Entrar no Sistema</button>
+            </form>
+
+            <footer>
+                <a href="/" class="back-link">← Voltar à Ementa Pública</a>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>
