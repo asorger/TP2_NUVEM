@@ -1,0 +1,51 @@
+services:
+  # Contentor 1: Serviço Web (Flask)
+  web:
+    build: ./web
+    container_name: flask_app
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./web:/app
+    environment:
+      - FLASK_ENV=development
+      - MYSQL_HOST_EMENTAS=db_ementas
+      - MYSQL_HOST_ACESSO=db_acesso
+    depends_on:
+      - db_ementas
+      - db_acesso
+
+  # Contentor 2: Base de Dados (Ementas, Pratos e Alérgenos)
+  db_ementas:
+    image: mysql:8.0
+    container_name: db_ementas
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: db_ementas
+      MYSQL_USER: user_ementas
+      MYSQL_PASSWORD: password_ementas
+    ports:
+      - "3307:3306"
+
+  # Contentor 3: Base de Dados (Controlo de Acesso)
+  db_acesso:
+    image: mysql:8.0
+    container_name: db_acesso
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: db_acesso
+      MYSQL_USER: user_acesso
+      MYSQL_PASSWORD: password_acesso
+    ports:
+      - "3308:3306"
+
+  # Ferramenta Auxiliar: phpMyAdmin (Mencionado no enunciado)
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: pma_gestao
+    ports:
+      - "8080:80"
+    environment:
+      - PMA_ARBITRARY=1 # Permite ligar a qualquer um dos servidores de BD

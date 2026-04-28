@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Docker e Bases de Dados
+.data/
+db_ementas/data/
+db_acesso/data/
+
+# Sistema
+.DS_Store
+Thumbs.db
