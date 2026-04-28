@@ -27,6 +27,8 @@ services:
       MYSQL_PASSWORD: password_ementas
     ports:
       - "3307:3306"
+    volumes:
+      - ./db_ementas/setup.sql:/docker-entrypoint-initdb.d/setup.sql
 
   # Contentor 3: Base de Dados (Controlo de Acesso)
   db_acesso:
