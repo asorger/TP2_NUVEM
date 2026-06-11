@@ -55,4 +55,4 @@ services:
     ports:
       - "8080:80"
     environment:
-      - PMA_ARBITRARY=1 # Permite ligar a qualquer um dos servidores de BD
+      - PMA_ARBITRARY=1
